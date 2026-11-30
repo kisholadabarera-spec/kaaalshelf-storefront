@@ -1,0 +1,8 @@
+{
+  "name": "Kaaalshelf",
+  "description": "UK commercial shelving, slatwall, pallet racking & roller shutters storefront with Glassmorphism UI, PayPal checkout, warehouse inventory, and admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
