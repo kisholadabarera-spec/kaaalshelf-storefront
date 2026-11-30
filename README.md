@@ -16,4 +16,4 @@ Build for production with `npm run build`, then start with `npm start`.
 
 Deploy this repository as a Node.js service. Use `npm run build` as the build command and `npm start` as the start command. Set `ADMIN_EMAIL`, `ADMIN_PASSCODE`, and a strong `SESSION_SECRET` in the service variables. Add any optional integration secrets there as well; do not commit them.
 
-The app stores its database at `data/db.json`. Attach a persistent Railway volume at `/app/data` so application data survives redeploys and restarts. Generate a public domain in Railway after deployment.
+The storefront is served at `/`, and the separate admin sign-in/dashboard is at `/admin`. The app stores its database at `data/db.json`. Attach a persistent Railway volume at `/app/data` so application data survives redeploys and restarts. Generate a public domain in Railway after deployment.
