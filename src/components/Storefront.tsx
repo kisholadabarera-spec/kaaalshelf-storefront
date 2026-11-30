@@ -9,7 +9,6 @@ import {
 } from 'react';
 import {
   ArrowRight,
-  Lock,
   Mail,
   MapPin,
   Menu,
@@ -38,7 +37,6 @@ export type CustomerPage = 'home' | 'shop' | 'about' | 'contact' | 'cart';
 interface StorefrontProps {
   settings: SiteSettings;
   catalog: CatalogItem[];
-  onSwitchToAdmin: () => void;
   onInquirySubmitted: () => Promise<void>;
 }
 
@@ -292,7 +290,6 @@ function ProductCard({
 export function Storefront({
   settings,
   catalog,
-  onSwitchToAdmin,
   onInquirySubmitted,
 }: StorefrontProps) {
   const cur = settings.currencySymbol || '£';
@@ -520,7 +517,7 @@ export function Storefront({
         </div>
       )}
 
-      {/* Floating Glass Navbar matching kaal-shelf-studio.lovable.app + Admin Link */}
+      {/* Floating Glass Navbar */}
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
         <div
           className={`mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 text-[#ECF9F8] transition-all duration-500 ${
@@ -556,14 +553,6 @@ export function Storefront({
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={onSwitchToAdmin}
-              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-[#ECF9F8]/90 hover:bg-white/15 transition whitespace-nowrap cursor-pointer"
-            >
-              <Lock className="h-3.5 w-3.5 text-[#E5A93B]" />
-              <span>Admin</span>
-            </button>
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -615,17 +604,6 @@ export function Storefront({
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onSwitchToAdmin();
-              }}
-              className="flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-left font-medium text-[#E5A93B] hover:bg-white/10"
-            >
-              <Lock className="h-4 w-4" />
-              <span>Admin Console Login</span>
-            </button>
           </nav>
         </div>
       </header>
@@ -1267,16 +1245,6 @@ export function Storefront({
                   className="hover:text-[#E5A93B] cursor-pointer"
                 >
                   Basket
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onSwitchToAdmin}
-                  className="inline-flex items-center gap-1.5 text-[#E5A93B] hover:underline cursor-pointer"
-                >
-                  <Lock className="h-3.5 w-3.5" />
-                  <span>Admin Console</span>
                 </button>
               </li>
             </ul>
