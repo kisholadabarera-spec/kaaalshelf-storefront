@@ -412,9 +412,9 @@ async function startServer() {
     const claimed = Boolean(db.adminAuth?.passwordHash);
     res.json({
       requiresSetup: !envPassSet && !claimed,
-      envLocked: envPassSet,
+      envLocked: envPassSet && !claimed,
       adminEmailHint:
-        process.env.ADMIN_EMAIL || db.adminAuth?.adminEmail || db.settings.alertEmail || '',
+        db.adminAuth?.adminEmail || process.env.ADMIN_EMAIL || db.settings.alertEmail || '',
     });
   });
 
@@ -474,7 +474,7 @@ async function startServer() {
     let authenticated = false;
     let verifiedEmail = '';
 
-    if (envPass) {
+    if (envPass && !(db.adminAuth?.passwordHash && db.adminAuth?.passwordSalt)) {
       const targetEmail = envEmail || (db.adminAuth?.adminEmail || db.settings.alertEmail).toLowerCase();
       if (attemptedEmail === targetEmail && safeEqual(attemptedPassword, envPass)) {
         authenticated = true;
