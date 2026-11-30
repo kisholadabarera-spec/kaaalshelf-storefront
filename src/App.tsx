@@ -11,7 +11,7 @@ import { AdminAuthGate } from './components/AdminAuthGate.tsx';
 
 function isAdminLocation(): boolean {
   const path = window.location.pathname.replace(/\/+$/, '');
-  return path === '/admin' || window.location.hash === '#admin';
+  return path === '/admin';
 }
 
 export default function App() {
@@ -99,7 +99,7 @@ export default function App() {
   function switchView(mode: 'storefront' | 'admin') {
     setViewMode(mode);
     if (mode === 'admin') {
-      window.history.pushState(null, '', '/#admin');
+      window.history.pushState(null, '', '/admin');
     } else {
       window.history.pushState(null, '', '/');
     }
@@ -180,7 +180,6 @@ export default function App() {
     <Storefront
       settings={publicData.settings}
       catalog={publicData.catalog}
-      onSwitchToAdmin={() => switchView('admin')}
       onInquirySubmitted={fetchPublic}
     />
   );
